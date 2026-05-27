@@ -16,7 +16,6 @@ body {
 }
 
 header {
-  text-align: center;
   padding: 20px 0;
   margin-bottom: 30px;
   background-color: #1a237e;
@@ -24,8 +23,56 @@ header {
   border-radius: 5px;
 }
 
+.header-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.header-top-row h1,
+.header-top-row h2 {
+  text-align: left;
+}
+
 header h1 {
   margin-bottom: 10px;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.icon-button {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  padding: 0;
+}
+
+.user-menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 220px;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: white;
+  color: #333;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  z-index: 10;
+}
+
+.user-menu-panel p {
+  margin-bottom: 12px;
+}
+
+.user-menu-panel button {
+  width: 100%;
 }
 
 main {
@@ -111,18 +158,17 @@ section h3 {
 }
 
 .delete-btn {
-  background: none;
-  border: none;
-  color: #c62828;
+  background-color: #c62828;
+  color: white;
   cursor: pointer;
   font-size: 14px;
-  padding: 2px 5px;
+  padding: 6px 10px;
   transition: all 0.2s;
   border-radius: 3px;
 }
 
 .delete-btn:hover {
-  background-color: #ffebee;
+  background-color: #b71c1c;
 }
 
 .participants-section p {
@@ -188,8 +234,46 @@ button:hover {
   border: 1px solid #bee5eb;
 }
 
+.info-banner {
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 4px;
+  background-color: #e8eaf6;
+  color: #283593;
+  border: 1px solid #c5cae9;
+}
+
 .hidden {
   display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(17, 24, 39, 0.6);
+  padding: 20px;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(100%, 420px);
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
 }
 
 footer {
@@ -197,4 +281,24 @@ footer {
   margin-top: 30px;
   padding: 20px;
   color: #666;
+}
+
+@media (max-width: 767px) {
+  .header-top-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-top-row h1,
+  .header-top-row h2 {
+    text-align: center;
+  }
+
+  .user-menu {
+    align-self: flex-end;
+  }
+
+  .user-menu-panel {
+    width: min(220px, calc(100vw - 40px));
+  }
 }
