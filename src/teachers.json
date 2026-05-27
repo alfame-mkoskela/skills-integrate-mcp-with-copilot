@@ -1,0 +1,12 @@
+{
+  "teachers": [
+    {
+      "username": "principal",
+      "password": "mergington123"
+    },
+    {
+      "username": "coach.taylor",
+      "password": "falcons2026"
+    }
+  ]
+}
